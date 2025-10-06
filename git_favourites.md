@@ -29,7 +29,7 @@
 - `git diff --stat --color <branch_A>..<branch_B>`: changed files on two branches
 - `git diff <commit_hash> --name-only`: only show filenames of modified files
 - `git diff <commit_hash1> <commit_hash2> --name-status | sort`: compare files between commits and sort w.r.t. their modification
-- `git difftool <branch1> <branch3> -- <file>`: compare file between 2 branches
+- `git difftool <branch1> <branch2> -- <file>`: compare file between 2 branches
 - `git difftool --dir-diff <commit_hash1> <commit_hash2>`: compare with difftool
 
 ## patch
@@ -72,5 +72,5 @@ cat list_of_changed_files.txt | while read line; do git diff <commit> $line; rea
 
 find the last common commit for 2 branches:
 ```sh
-git merge-base <branch1> <branch3>
+git merge-base <branch1> <branch2>
 ```

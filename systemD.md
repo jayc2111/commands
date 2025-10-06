@@ -28,6 +28,10 @@ alternative:
 ```
 busctl call <service> <path> <interface> -- <method> <argument_format_string> <arguments>
 busctl call org.freedesktop.Avahi / org.freedesktop.Avahi.Server -- ResolveAddress "iisu" -1 -1 "127.0.0.1" 0
+
+busctl get-property <service> <path> <path_dot> <property_names>
+busctl tree <service>
+busctl introspect <service> <path>
 ```
 
 

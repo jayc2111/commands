@@ -141,6 +141,11 @@ rename multiple files with a prefix:
 for f in ./<prefix>*.<type>; do mv "$f" "${f#./<prefix>}"; done
 ```
 
+## one line python
+```python
+python3 -c "import sys; print('echo');sys.exit(0);"
+```
+
 ## remove ansi color codes
 regex for Notepad++:
 ```sh
