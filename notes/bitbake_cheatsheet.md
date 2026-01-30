@@ -115,5 +115,15 @@ sudo losetup -a
 ```
 [script on github](https://gist.github.com/svagionitis/4781950458fce4d91993303783f7f0e0)
 
+## Q: how to find .config for compiling kernel modules?
+```sh
+cp build/tmp/work/<platform>-oe-linux/<linux>/<verion>/<name>-build/.config <linux>/
+cp build/tmp/work/<platform>-oe-linux/<linux>/<verion>/<name>-build/Module.symvers <linux>/
+#make olddefconfig ?
+make prepare
+make modules_prepare
+make M=<path> modules
+```
+
 # see also
 [cheatsheet_github](https://gist.github.com/Scott31393/e7e3c952cee327fe0496ae09e3e839cd)

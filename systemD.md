@@ -14,6 +14,7 @@ sending test messages:
 
 my_dbusSend()
 {
+    # dbus-send --print-reply --dest=<service> <path> <interface>.<method>
     dbus-send --print-reply --dest=$1 /${1//[.]//} $1.$2 $3 1>/dev/null
 }
 
@@ -29,16 +30,24 @@ alternative:
 busctl call <service> <path> <interface> -- <method> <argument_format_string> <arguments>
 busctl call org.freedesktop.Avahi / org.freedesktop.Avahi.Server -- ResolveAddress "iisu" -1 -1 "127.0.0.1" 0
 
+gdbus call --session --dest de.primes.lqm100 --object-path /de/primes/service --method  de.primes.service.getImage
+gdbus call --session --dest <service> --object-path <path> --method  <interface>.<method>
+
 busctl get-property <service> <path> <path_dot> <property_names>
 busctl tree <service>
 busctl introspect <service> <path>
+gdbus introspect --session --dest <service> --object-path <path>
 ```
 
 
 monitoring messages:
 ```sh
-dbus-monitor interface='<namespace>'
+dbus-monitor --system
+dbus-monitor interface='<interface>'
+dbus-monitor --session "destination=<service>"
 dbus-monitor "type='signal',sender='org.gnome.TypingMonitor',interface='org.gnome.TypingMonitor'"
+
+busctl monitor <service>
 ``` 
 
 ## links

@@ -109,6 +109,10 @@ content
 content
 EOF
 ```
+## split file by number of lines
+```sh
+split -d --additional-suffix=.csv -l <num-lines> <file-name> <outfolder>/<prefix>
+```
 
 ## automation
 repeat command continuously:

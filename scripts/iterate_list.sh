@@ -21,3 +21,14 @@ DD \
 for i in $list; do
   query_value $i
 done
+
+list2="\
+aa,11 \
+bb,22 \
+cc,33 \
+"
+
+for i in $list; do IFS=",";
+    set -- $i;
+    echo $1 $2
+done
