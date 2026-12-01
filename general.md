@@ -34,6 +34,11 @@ unix time to date format (localtime):
 date -d@1672740300
 ```
 
+since what time is my machine on?
+```sh
+date -d "`cut -f1 -d. /proc/uptime` seconds ago"
+```
+
 ## compare directories/ files
 Using the given option allows compare even if files have different line endings:  
 
@@ -109,6 +114,12 @@ content
 content
 EOF
 ```
+
+pipe file content as command line arg:
+```sh
+echo "$(<filename)"
+```
+
 ## split file by number of lines
 ```sh
 split -d --additional-suffix=.csv -l <num-lines> <file-name> <outfolder>/<prefix>
@@ -309,4 +320,9 @@ bzip2 -c9 > "backup.sql.bz2" ||
         exit 2
 }
 echo "$db done"
+```
+
+## split a json:
+```sh
+curl --request GET <url> | jq '.<key1>|.<key2>|."<key3>"' | xargs echo -e > <out-file>
 ```

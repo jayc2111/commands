@@ -8,6 +8,8 @@
 | `bitbake -f -c fetch <recipe>` | force running a fetch |
 | `bitbake virtual/kernel -c compile -f` | force recompiling kernel |
 
+[many bitbake options](https://wiki.koansoftware.com/index.php/Bitbake_options)
+
 ## main tasks
 ```sh
 bitbake -c <task> <recipe>
@@ -32,7 +34,7 @@ bitbake -c <task> <recipe>
 ## working variables directories
 | variable | description |
 | - | - |
-|`${B}` | usually same as ${S} - folder where OpenEmbedded put output binaries |
+|`${B}` | build directory - folder where OpenEmbedded put output binaries, usually same as ${S} |
 |`${BPN}` | base recipe name without prefixes and suffixes |
 |`${BP}` | ${BPN}-${PV} - base recipe name |
 |`${D}` | ${WORKDIR}/image - destination directory |
@@ -43,6 +45,7 @@ bitbake -c <task> <recipe>
 |`${T}` | ${WORKDIR}/temp |
 |`${TMPDIR}` | ${TOPDIR}/tmp (directory on build folder) |
 |`${WORKDIR}` | work directory in which the OpenEmbedded build system builds a recipe. |
+|`${UNPACKDIR}` |  |
 [variable glossary](https://docs.yoctoproject.org/ref-manual/variables.html#)
 
 ### installation variables
@@ -70,6 +73,19 @@ bb.warn(variable)
 ```bash
 bbwarn "${VARIABLE}"
 bbwarn "========="
+```
+
+## simple .bbappend
+```
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+
+SRC_URI:remove = "gitsm://git@<url>;protocol=ssh;branch=main;name=<repo-name>"
+
+SRC_URI += " \
+  gitsm://git@<url>;protocol=ssh;branch=<new>;name=<repo-name> \
+"
+
+SRCREV = "<>"
 ```
 
 ## Q: how to show a list of all recipes?
@@ -104,7 +120,7 @@ sudo mount /dev/loop<num>p<partition_num> <mountpoint>
 
 clean up:
 ```sh
-sudo umount /tmp/mnt/
+sudo umount <mountpoint>
 sudo losetup -d /dev/loop<num>
 ```
 
@@ -117,13 +133,18 @@ sudo losetup -a
 
 ## Q: how to find .config for compiling kernel modules?
 ```sh
-cp build/tmp/work/<platform>-oe-linux/<linux>/<verion>/<name>-build/.config <linux>/
-cp build/tmp/work/<platform>-oe-linux/<linux>/<verion>/<name>-build/Module.symvers <linux>/
+cp build/tmp/work/<platform>-oe-linux/<linux>/<version>/<name>-build/.config <linux>/
+cp build/tmp/work/<platform>-oe-linux/<linux>/<version>/<name>-build/Module.symvers <linux>/
 #make olddefconfig ?
 make prepare
 make modules_prepare
 make M=<path> modules
 ```
+## Q: How to find out, which files are packaged by the recipe?
+```sh
+oe-pkgdata-util list-pkg-files <pkg-name>
+```
+see also: `bitbake -g <image> && cat pn-buildlist`
 
 # see also
 [cheatsheet_github](https://gist.github.com/Scott31393/e7e3c952cee327fe0496ae09e3e839cd)

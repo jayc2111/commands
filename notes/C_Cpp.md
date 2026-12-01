@@ -68,6 +68,13 @@ ll /var/lib/apport/coredump/core.*
 cat /var/log/apport.log
 ```
 
+on yocto:
+```
+cat /proc/sys/kernel/core_pattern
+ulimit -c unlimited
+sysctl -w kernel.core_pattern=/tmp/core-%e-%s-%u-%g-%p-%t
+```
+
 ## cross compiled binary
 In case you have no gdb on target but the cross-compiler toolchain on your PC, you can also run the host system's version of GDB and load the target's libararies from the SDK.
 ```
